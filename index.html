@@ -1,274 +1,574 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bolsa de trabajo JVN</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bolsa de Trabajo | Neumann</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
-        :root {
-            --bg-color: #f7f9fc;
-            --accent-start: #0078d4; /* Azul de Windows */
-            --accent-end: #4dabf7;   /* Azul claro para degradados */
-            --accent-hover: #005a9e; /* Azul más oscuro para hover */
-            --text-primary: #1a202c;
-            --text-secondary: #4a5568;
-            --border-color: rgba(255, 255, 255, 0.4);
-            --shadow-color: rgba(0, 0, 0, 0.05);
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      :root {
+        /* Paleta Oficial JVN (Nueva Versión Institucional) */
+        --jvn-purple-main: #4B0082; /* Morado JVN: cabeceras, botones CTA principales */
+        --jvn-purple-midnight: #2E004F; /* Púrpura Medianoche: textos de énfasis, hover, sombras */
+        --jvn-violet-royal: #6A0DAD; /* Violeta Real: iconos, acentos dinámicos */
+        --jvn-white: #FFFFFF; /* Blanco Puro: fondos de tarjetas, lectura limpia */
+        --jvn-gray-cloud: #F8F9FA; /* Gris Nube: fondos secundarios, divisores, badges */
+        --jvn-lavender-deep: #9D50BB; /* Lavanda Intenso: foco, acentos, avisos */
+
+        /* Capas con contraste notorio entre niveles */
+        --bg-outer: #ede8f5; /* Sección mayor (fondo exterior lila suave) */
+        --bg-container: #f9f7fd; /* Sección envolvente (contenedor tenue) */
+        --border-container: #d9d0e8; /* Borde visible del contenedor */
+        --bg-card: var(--jvn-white); /* Fondo de tarjetas (Blanco Puro) */
+        --border-card: #e5def0; /* Borde sutil de la tarjeta */
+        --bg-gray-cloud: var(--jvn-gray-cloud); /* Gris Nube para elementos secundarios */
+
+        /* Textos */
+        --text-primary: #1a1528;
+        --text-secondary: #4a4556;
+        --text-muted: #6e677c;
+      }
+
+      body {
+        font-family:
+          'Inter',
+          'Segoe UI',
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+        margin: 0;
+        padding: 40px 20px;
+        background-color: var(--bg-outer);
+        color: var(--text-primary);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        overflow-x: hidden;
+        position: relative;
+        min-height: 100vh;
+      }
+
+      /* Fondo sutil animado con los púrpuras y violetas de JVN */
+      body::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background:
+          radial-gradient(
+            circle at 15% 25%,
+            rgba(75, 0, 130, 0.08),
+            transparent 45%
+          ),
+          radial-gradient(
+            circle at 85% 75%,
+            rgba(106, 13, 173, 0.09),
+            transparent 45%
+          );
+        filter: blur(80px);
+        z-index: -1;
+        animation: move-aurora 25s infinite alternate ease-in-out;
+      }
+
+      @keyframes move-aurora {
+        from {
+          transform: translate(-20px, -30px) scale(1.1);
         }
+        to {
+          transform: translate(20px, 30px) scale(0.9);
+        }
+      }
 
+      /* Contenedor: Sección envolvente con contraste notorio */
+      .container {
+        max-width: 850px;
+        width: 100%;
+        margin: 0 auto;
+        background-color: var(--bg-container);
+        border: 1px solid var(--border-container);
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(75, 0, 130, 0.08);
+        padding: 35px 38px;
+      }
+
+      /* Adaptación en iframe (Campus Virtual / Moodle) */
+      body.in-iframe {
+        padding: 10px 4px;
+        background-color: transparent;
+        min-height: auto;
+      }
+
+      body.in-iframe::before {
+        display: none; /* Elimina carga gráfica en el iframe */
+      }
+
+      body.in-iframe .container {
+        /* Mantiene el fondo del contenedor para que las tarjetas blancas resalten */
+        background-color: var(--bg-container);
+        border: 1px solid var(--border-container);
+        box-shadow: 0 4px 18px rgba(75, 0, 130, 0.06);
+        padding: 24px 20px;
+        border-radius: 14px;
+      }
+
+      h1 {
+        font-size: 2.2rem;
+        font-weight: 700;
+        text-align: center;
+        margin-top: 0;
+        margin-bottom: 35px;
+        background: linear-gradient(
+          90deg,
+          var(--jvn-purple-main),
+          var(--jvn-violet-royal)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      #jobs-container {
+        transition: opacity 0.5s ease-in-out;
+      }
+
+      /* Tarjetas de ofertas: Blanco Puro que resalta sobre el gris del contenedor */
+      .job-item {
+        background-color: var(--bg-card);
+        border: 1px solid var(--border-card);
+        border-radius: 12px;
+        padding: 24px 28px;
+        margin-bottom: 20px;
+        box-shadow:
+          0 4px 12px rgba(46, 0, 79, 0.05),
+          0 1px 3px rgba(0, 0, 0, 0.03);
+        transition:
+          transform 0.2s ease-in-out,
+          box-shadow 0.2s ease-in-out,
+          border-color 0.2s ease-in-out;
+      }
+
+      .job-item:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 24px rgba(46, 0, 79, 0.12);
+        border-color: #cbd5e1;
+      }
+
+      /* Título de la oferta con el Púrpura Medianoche institucional */
+      .job-title {
+        font-size: 1.38rem;
+        line-height: 1.35;
+        font-weight: 700;
+        color: var(--jvn-purple-midnight);
+        margin: 0 0 12px 0;
+        word-break: break-word;
+        transition: color 0.2s ease;
+      }
+
+      .job-item:hover .job-title {
+        color: var(--jvn-purple-main);
+      }
+
+      .job-description {
+        font-size: 0.98rem;
+        line-height: 1.65;
+        color: var(--text-secondary);
+        margin-bottom: 22px;
+        white-space: pre-line;
+        word-break: break-word;
+      }
+
+      .job-item hr {
+        border: 0;
+        height: 1px;
+        background-color: #e2e8f0;
+        margin: 18px 0;
+      }
+
+      .job-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      /* Badge de fecha con Gris Nube y acento Violeta Real */
+      .job-date {
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: var(--text-secondary);
+        background-color: var(--bg-gray-cloud);
+        padding: 6px 12px;
+        border-radius: 6px;
+        border: 1px solid #e2e8f0;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .job-date::before {
+        content: '';
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: var(--jvn-violet-royal); /* Punto de acento Violeta Real */
+      }
+
+      /* Botón de acción con Morado JVN oficial (#4B0082) */
+      .job-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--jvn-purple-main);
+        color: #ffffff;
+        padding: 11px 24px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.95rem;
+        min-height: 42px;
+        transition:
+          background-color 0.2s ease,
+          transform 0.1s ease,
+          box-shadow 0.2s ease;
+        border: none;
+        cursor: pointer;
+        text-align: center;
+        box-shadow: 0 3px 8px rgba(75, 0, 130, 0.28);
+      }
+
+      .job-link:hover {
+        background-color: var(--jvn-purple-midnight); /* Púrpura Medianoche: #2E004F */
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(46, 0, 79, 0.38);
+      }
+
+      .job-link:focus-visible {
+        outline: 2px solid var(--jvn-lavender-deep); /* Lavanda Intenso: #9D50BB */
+        outline-offset: 2px;
+      }
+
+      .status-message-container {
+        text-align: center;
+        padding: 50px 20px;
+        color: var(--text-secondary);
+      }
+
+      .spinner {
+        width: 38px;
+        height: 38px;
+        border: 3.5px solid rgba(75, 0, 130, 0.15);
+        border-left-color: var(--jvn-purple-main);
+        border-radius: 50%;
+        margin: 0 auto 16px auto;
+        animation: spin 1s linear infinite;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .error-message {
+        color: #d83b01;
+        font-weight: 500;
+      }
+
+      #pagination-container {
+        text-align: center;
+        margin-top: 24px;
+      }
+
+      #load-more-btn {
+        min-width: 170px;
+        background-color: var(--jvn-purple-main);
+      }
+
+      #load-more-btn:hover {
+        background-color: var(--jvn-purple-midnight);
+      }
+
+      /* ----------------------------------------------------
+         OPTIMIZACIONES RESPONSIVE (Móviles y Tablets)
+         ---------------------------------------------------- */
+      @media (max-width: 640px) {
         body {
-            font-family: 'Inter', 'Segoe UI', sans-serif;
-            margin: 0;
-            padding: 50px 20px;
-            background-color: var(--bg-color);
-            color: var(--text-primary);
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-            overflow-x: hidden;
-            position: relative;
-        }
-
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            /* Degradados de aurora con los tonos azules */
-            background: radial-gradient(circle at 15% 30%, rgba(0, 120, 212, 0.1), transparent 40%),
-                        radial-gradient(circle at 85% 70%, rgba(77, 171, 247, 0.1), transparent 40%);
-            filter: blur(80px);
-            z-index: -1;
-            animation: move-aurora 25s infinite alternate ease-in-out;
-        }
-
-        @keyframes move-aurora {
-            from { transform: translate(-20px, -30px) scale(1.1); }
-            to { transform: translate(20px, 30px) scale(0.9); }
+          padding: 16px 10px;
         }
 
         .container {
-            max-width: 850px;
-            margin: 0 auto;
-            background-color: rgba(255, 255, 255, 0.75);
-            backdrop-filter: blur(24px) saturate(180%);
-            -webkit-backdrop-filter: blur(24px) saturate(180%);
-            border-radius: 16px;
-            border: 1px solid var(--border-color);
-            box-shadow: 0 8px 32px 0 var(--shadow-color);
-            padding: 35px 45px;
-        }
-        
-        /* El h1 ha sido eliminado del HTML */
-        h1 {
-            font-size: 2.5rem;
-            font-weight: 700;
-            text-align: center;
-            margin-top: 0;
-            margin-bottom: 40px;
-            background: linear-gradient(90deg, var(--accent-start), var(--accent-end));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+          padding: 18px 14px;
+          border-radius: 12px;
         }
 
-        #jobs-container {
-            transition: opacity 0.5s ease-in-out;
+        body.in-iframe .container {
+          padding: 16px 12px;
+          border-radius: 10px;
+        }
+
+        h1 {
+          font-size: 1.6rem;
+          margin-bottom: 24px;
         }
 
         .job-item {
-            background-color: rgba(255, 255, 255, 0.9);
-            border: 1px solid #e9ecef;
-            border-radius: 12px;
-            padding: 25px 30px;
-            margin-bottom: 25px;
-            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
-        }
-
-        .job-item:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.07);
+          padding: 18px 14px;
+          margin-bottom: 16px;
+          border-radius: 10px;
         }
 
         .job-title {
-            font-size: 1.5rem;
-            font-weight: 600;
-            color: var(--text-primary);
-            margin: 0 0 12px 0;
+          font-size: 1.18rem;
+          line-height: 1.35;
+          margin-bottom: 10px;
         }
 
         .job-description {
-            font-size: 1rem;
-            line-height: 1.7;
-            color: #495057;
-            margin-bottom: 25px;
-        }
-        
-        .job-item hr {
-            border: 0;
-            height: 1px;
-            background-color: #e9ecef;
-            margin: 20px 0;
+          font-size: 0.92rem;
+          line-height: 1.55;
+          margin-bottom: 16px;
         }
 
         .job-footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 20px;
+          flex-direction: column;
+          align-items: stretch;
+          gap: 12px;
         }
-        
+
         .job-date {
-            font-size: 0.9rem;
-            font-weight: 500;
-            color: var(--text-secondary);
+          font-size: 0.82rem;
+          justify-content: flex-start;
         }
 
         .job-link {
-            display: inline-block;
-            background-color: var(--accent-start);
-            color: white;
-            padding: 12px 24px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 500;
-            transition: background-color 0.2s ease, transform 0.1s ease;
-            border: none;
-            cursor: pointer;
+          width: 100%;
+          padding: 12px 16px;
+          font-size: 0.95rem;
         }
 
-        .job-link:hover {
-            background-color: var(--accent-hover);
-            transform: translateY(-2px);
+        #load-more-btn {
+          width: 100%;
+          max-width: 280px;
         }
 
-        .status-message-container {
-            text-align: center;
-            padding: 60px 20px;
-            color: var(--text-secondary);
+        /* Aligerar animación y blur en móviles */
+        body::before {
+          filter: blur(40px);
+          animation: none;
         }
-        
-        .spinner {
-            width: 40px;
-            height: 40px;
-            border: 4px solid rgba(0, 120, 212, 0.2);
-            border-left-color: var(--accent-start);
-            border-radius: 50%;
-            margin: 0 auto 20px auto;
-            animation: spin 1s linear infinite;
-        }
-        
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
+      }
 
-        .error-message {
-            color: #d83b01;
-            font-weight: 500;
+      @media (prefers-reduced-motion: reduce) {
+        body::before {
+          animation: none;
         }
-        
-        #pagination-container {
-            text-align: center;
-            margin-top: 20px;
+        .job-item,
+        .job-link {
+          transition: none;
         }
+      }
     </style>
-</head>
-<body>
-
+  </head>
+  <body>
     <div class="container">
-        <!-- El H1 ha sido eliminado de aquí -->
-        <div id="jobs-container">
-            <div class="status-message-container">
-                <div class="spinner"></div>
-                <p>Cargando ofertas...</p>
-            </div>
+      <div id="jobs-container">
+        <div class="status-message-container">
+          <div class="spinner"></div>
+          <p>Cargando ofertas...</p>
         </div>
-        <div id="pagination-container">
-            <button id="load-more-btn" class="job-link" style="display: none;">Ver más</button>
-        </div>
+      </div>
+      <div id="pagination-container">
+        <button id="load-more-btn" class="job-link" style="display: none">
+          Ver más
+        </button>
+      </div>
     </div>
 
     <script>
-        const API_URL = "https://script.google.com/macros/s/AKfycbzHRYMYLHJJ2jLTD9v_tppn_CTbaFudfi5tduPy30y9a3eMc6lo3mGzeeDll9_-2likBw/exec";
-        
-        let allJobs = []; 
-        let currentIndex = 0; 
-        const JOBS_PER_PAGE = 5;
+      // Detección automática si se está visualizando dentro de un <iframe>
+      if (window.self !== window.top) {
+        document.body.classList.add('in-iframe')
+      }
 
-        const jobsContainer = document.getElementById('jobs-container');
-        const paginationContainer = document.getElementById('pagination-container');
-        const loadMoreBtn = document.getElementById('load-more-btn');
+      // ¡IMPORTANTE! URL de la API configurada para el sistema Neumann (JVN)
+      const API_URL =
+        'https://script.google.com/macros/s/AKfycbxqSQ8XKySuNh2s88D62j3ePJjtBTsQOIidaTiJxowgAZvWr7qJltfSnr4cR6K_1ADQsA/exec?hoja=Neumann'
 
-        function displayNextJobs() {
-            const jobsToDisplay = allJobs.slice(currentIndex, currentIndex + JOBS_PER_PAGE);
+      let allJobs = []
+      let currentIndex = 0
+      const JOBS_PER_PAGE = 5
 
-            if (jobsToDisplay.length === 0 && currentIndex === 0) {
-                jobsContainer.innerHTML = `
+      const jobsContainer = document.getElementById('jobs-container')
+      const paginationContainer = document.getElementById(
+        'pagination-container',
+      )
+      const loadMoreBtn = document.getElementById('load-more-btn')
+
+      // Función para notificar la altura exacta al documento padre (LMS / Moodle)
+      function notifyParentHeight() {
+        if (window.self !== window.top) {
+          const height = Math.max(
+            document.body.scrollHeight,
+            document.documentElement.scrollHeight,
+          )
+          window.parent.postMessage(
+            {
+              type: 'bolsa-bgu-resize',
+              height: height,
+            },
+            '*',
+          )
+        }
+      }
+
+      // Escuchar cambios de tamaño para mantener el iframe sincronizado
+      window.addEventListener('resize', notifyParentHeight)
+      if ('ResizeObserver' in window) {
+        const resizeObserver = new ResizeObserver(() => notifyParentHeight())
+        resizeObserver.observe(document.body)
+      }
+
+      function escapeHtml(str) {
+        if (!str) return ''
+        const div = document.createElement('div')
+        div.textContent = str
+        return div.innerHTML
+      }
+
+      function formatDate(dateStr) {
+        if (!dateStr) return 'Fecha no disponible'
+        // Si viene en formato ISO o YYYY-MM-DD, parsear con partes de fecha local para evitar desfases de zona horaria
+        if (typeof dateStr === 'string' && /^\d{4}-\d{2}-\d{2}/.test(dateStr)) {
+          const parts = dateStr.slice(0, 10).split('-')
+          const localDate = new Date(
+            parseInt(parts[0], 10),
+            parseInt(parts[1], 10) - 1,
+            parseInt(parts[2], 10),
+          )
+          return localDate.toLocaleDateString('es-ES', { dateStyle: 'long' })
+        }
+        const d = new Date(dateStr)
+        return isNaN(d.getTime())
+          ? String(dateStr)
+          : d.toLocaleDateString('es-ES', { dateStyle: 'long' })
+      }
+
+      function displayNextJobs() {
+        const jobsToDisplay = allJobs.slice(
+          currentIndex,
+          currentIndex + JOBS_PER_PAGE,
+        )
+
+        if (jobsToDisplay.length === 0 && currentIndex === 0) {
+          jobsContainer.innerHTML = `
                     <div class="status-message-container">
                         <p>No se encontraron ofertas de empleo en este momento.</p>
-                    </div>`;
-                return;
-            }
+                    </div>`
+          notifyParentHeight()
+          return
+        }
 
-            const jobsHtml = jobsToDisplay.map(job => {
-                const title = job.title || 'Título no disponible';
-                const description = job.description || 'Sin descripción disponible.';
-                const link = job.link || '#';
-                const date = job.pubDate ? new Date(job.pubDate).toLocaleDateString('es-ES', { dateStyle: 'long' }) : 'Fecha no disponible';
+        const jobsHtml = jobsToDisplay
+          .map((job) => {
+            const title = escapeHtml(job.title || 'Título no disponible')
+            const description = escapeHtml(
+              job.description || 'Sin descripción disponible.',
+            )
+            const rawLink = job.link ? job.link.trim() : ''
+            const link =
+              rawLink.startsWith('http://') || rawLink.startsWith('https://')
+                ? rawLink
+                : rawLink
+                  ? `https://${rawLink}`
+                  : '#'
+            const date = formatDate(job.pubDate)
+            const buttonHtml = rawLink
+              ? `<a href="${escapeHtml(link)}" class="job-link" target="_blank" rel="noopener noreferrer">Ver Oferta</a>`
+              : ''
 
-                return `
+            return `
                     <div class="job-item">
                         <h2 class="job-title">${title}</h2>
                         <p class="job-description">${description}</p>
                         <hr>
                         <div class="job-footer">
                             <small class="job-date">Publicado: ${date}</small>
-                            <a href="${link}" class="job-link" target="_blank" rel="noopener noreferrer">Ver Oferta</a>
+                            ${buttonHtml}
                         </div>
                     </div>
-                `;
-            }).join('');
-            
-            jobsContainer.insertAdjacentHTML('beforeend', jobsHtml);
-            
-            currentIndex += jobsToDisplay.length;
+                `
+          })
+          .join('')
 
-            if (currentIndex < allJobs.length) {
-                loadMoreBtn.style.display = 'inline-block';
-            } else {
-                loadMoreBtn.style.display = 'none';
-            }
+        if (currentIndex === 0) {
+          jobsContainer.innerHTML = '' // Limpiar spinner solo en la primera carga
+        }
+        jobsContainer.insertAdjacentHTML('beforeend', jobsHtml)
+
+        currentIndex += jobsToDisplay.length
+
+        if (currentIndex < allJobs.length) {
+          loadMoreBtn.style.display = 'inline-block'
+        } else {
+          loadMoreBtn.style.display = 'none'
         }
 
-        async function fetchAndInitializeJobs() {
-            try {
-                const response = await fetch(API_URL);
-                if (!response.ok) throw new Error(`Error de red: ${response.status} - ${response.statusText}`);
-                
-                const data = await response.json();
-                if (!data.success) throw new Error(data.error || 'El API devolvió una respuesta no válida.');
+        // Notificar cambio de altura tras renderizar las ofertas
+        notifyParentHeight()
+      }
 
-                allJobs = data.jobs || [];
-                
-                jobsContainer.innerHTML = ''; 
-                
-                displayNextJobs();
+      async function fetchAndInitializeJobs() {
+        try {
+          if (API_URL.startsWith('Pega aquí')) {
+            throw new Error(
+              'La URL de la API no ha sido configurada. Edita el archivo HTML.',
+            )
+          }
 
-            } catch (error) {
-                console.error('Error al obtener los empleos:', error);
-                jobsContainer.innerHTML = `
+          const response = await fetch(API_URL)
+          if (!response.ok)
+            throw new Error(
+              `Error de red: ${response.status} - ${response.statusText}`,
+            )
+
+          const data = await response.json()
+          if (!data.success)
+            throw new Error(
+              data.error || 'El API devolvió una respuesta no válida.',
+            )
+
+          allJobs = data.jobs || []
+
+          // Ordenar del más reciente al más antiguo
+          allJobs.sort((a, b) => {
+            const timeA = a.pubDate ? new Date(a.pubDate).getTime() : 0
+            const timeB = b.pubDate ? new Date(b.pubDate).getTime() : 0
+            return (isNaN(timeB) ? 0 : timeB) - (isNaN(timeA) ? 0 : timeA)
+          })
+
+          displayNextJobs()
+        } catch (error) {
+          console.error('Error al obtener los empleos:', error)
+          jobsContainer.innerHTML = `
                     <div class="status-message-container">
                         <p class="error-message">Hubo un problema al cargar los datos.<br><small>${error.message}</small></p>
-                    </div>`;
-                paginationContainer.style.display = 'none';
-            }
+                    </div>`
+          paginationContainer.style.display = 'none'
+          notifyParentHeight()
         }
+      }
 
-        document.addEventListener('DOMContentLoaded', fetchAndInitializeJobs);
-        loadMoreBtn.addEventListener('click', displayNextJobs);
+      document.addEventListener('DOMContentLoaded', fetchAndInitializeJobs)
+      loadMoreBtn.addEventListener('click', displayNextJobs)
     </script>
-
-</body>
+  </body>
 </html>
