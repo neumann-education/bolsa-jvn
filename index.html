@@ -14,28 +14,50 @@
       }
 
       :root {
-        /* Paleta Oficial JVN (Nueva Versión Institucional) */
-        --jvn-purple-main: #4b0082; /* Morado JVN: cabeceras, botones CTA principales */
-        --jvn-purple-midnight: #2e004f; /* Púrpura Medianoche: textos de énfasis, hover, sombras */
-        --jvn-violet-royal: #6a0dad; /* Violeta Real: iconos, acentos dinámicos */
-        --jvn-white: #ffffff; /* Blanco Puro: fondos de tarjetas, lectura limpia */
-        --jvn-gray-cloud: #f8f9fa; /* Gris Nube: fondos secundarios, divisores, badges */
-        --jvn-lavender-deep: #9d50bb; /* Lavanda Intenso: foco, acentos, avisos */
+        /* ==============================================================
+           PALETA DE MARCA: ESCUELA DE POSGRADO NEUMANN (JVN)
+           (Única sección CSS que cambia entre los 3 portales hermanos)
+           ============================================================== */
+        --brand-primary: #4b0082; /* Morado JVN: botones CTA, acentos */
+        --brand-primary-hover: #2e004f; /* Púrpura Medianoche: hover CTA */
+        --brand-title: #2e004f; /* Púrpura Medianoche: título de tarjeta */
+        --brand-title-hover: #4b0082; /* Morado JVN: hover título */
+        --brand-dot: #6a0dad; /* Violeta Real: punto en insignia de fecha */
+        --brand-focus: #9d50bb; /* Lavanda Intenso: foco accesibilidad */
+        --brand-focus-ring: rgba(157, 80, 187, 0.18);
 
-        /* Capas con contraste notorio entre niveles */
-        --bg-outer: #ede8f5; /* Sección mayor (fondo exterior lila suave) */
-        --bg-container: #f9f7fd; /* Sección envolvente (contenedor tenue) */
-        --border-container: #d9d0e8; /* Borde visible del contenedor */
-        --bg-card: var(--jvn-white); /* Fondo de tarjetas (Blanco Puro) */
-        --border-card: #e5def0; /* Borde sutil de la tarjeta */
-        --bg-gray-cloud: var(
-          --jvn-gray-cloud
-        ); /* Gris Nube para elementos secundarios */
+        /* Capas y fondos */
+        --bg-outer: #ede8f5;
+        --bg-container: #f9f7fd;
+        --border-container: #d9d0e8;
+        --bg-card: #ffffff;
+        --border-card: #e5def0;
+        --border-card-hover: #d4c5eb;
+        --bg-gray-cloud: #f8f9fa;
 
         /* Textos */
         --text-primary: #1a1528;
         --text-secondary: #4a4556;
         --text-muted: #6e677c;
+
+        /* Badges de marca */
+        --badge-mod-bg: #f3e8ff;
+        --badge-mod-text: #2e004f;
+        --badge-mod-border: #e2cdfd;
+        --badge-tag-bg: #f6eefa;
+        --badge-tag-text: #6a0dad;
+        --badge-tag-border: #dfc5f7;
+
+        /* Efectos y sombras */
+        --aurora-1: rgba(75, 0, 130, 0.08);
+        --aurora-2: rgba(106, 13, 173, 0.09);
+        --shadow-container: 0 10px 30px rgba(75, 0, 130, 0.08);
+        --shadow-container-iframe: 0 4px 18px rgba(75, 0, 130, 0.06);
+        --shadow-card: 0 4px 12px rgba(46, 0, 79, 0.05), 0 1px 3px rgba(0, 0, 0, 0.03);
+        --shadow-card-hover: 0 10px 24px rgba(46, 0, 79, 0.12);
+        --shadow-btn: 0 3px 8px rgba(75, 0, 130, 0.28);
+        --shadow-btn-hover: 0 6px 16px rgba(46, 0, 79, 0.38);
+        --spinner-track: rgba(75, 0, 130, 0.15);
       }
 
       body {
@@ -56,7 +78,7 @@
         min-height: 100vh;
       }
 
-      /* Fondo sutil animado con los púrpuras y violetas de JVN */
+      /* Fondo sutil animado con colores de marca */
       body::before {
         content: '';
         position: fixed;
@@ -65,16 +87,8 @@
         width: 100%;
         height: 100%;
         background:
-          radial-gradient(
-            circle at 15% 25%,
-            rgba(75, 0, 130, 0.08),
-            transparent 45%
-          ),
-          radial-gradient(
-            circle at 85% 75%,
-            rgba(106, 13, 173, 0.09),
-            transparent 45%
-          );
+          radial-gradient(circle at 15% 25%, var(--aurora-1), transparent 45%),
+          radial-gradient(circle at 85% 75%, var(--aurora-2), transparent 45%);
         filter: blur(80px);
         z-index: -1;
         animation: move-aurora 25s infinite alternate ease-in-out;
@@ -89,7 +103,7 @@
         }
       }
 
-      /* Contenedor: Sección envolvente con contraste notorio */
+      /* Contenedor principal */
       .container {
         max-width: 850px;
         width: 100%;
@@ -97,8 +111,8 @@
         background-color: var(--bg-container);
         border: 1px solid var(--border-container);
         border-radius: 16px;
-        box-shadow: 0 10px 30px rgba(75, 0, 130, 0.08);
-        padding: 35px 38px;
+        box-shadow: var(--shadow-container);
+        padding: 32px 36px;
       }
 
       /* Adaptación en iframe (Campus Virtual / Moodle) */
@@ -109,34 +123,150 @@
       }
 
       body.in-iframe::before {
-        display: none; /* Elimina carga gráfica en el iframe */
+        display: none;
       }
 
       body.in-iframe .container {
         background-color: var(--bg-container);
         border: 1px solid var(--border-container);
-        box-shadow: 0 4px 18px rgba(75, 0, 130, 0.06);
-        padding: 24px 20px;
+        box-shadow: var(--shadow-container-iframe);
+        padding: 22px 20px;
         border-radius: 14px;
       }
 
-      h1 {
-        font-size: 2.2rem;
-        font-weight: 700;
-        text-align: center;
-        margin-top: 0;
-        margin-bottom: 35px;
-        background: linear-gradient(
-          90deg,
-          var(--jvn-purple-main),
-          var(--jvn-violet-royal)
-        );
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
+      /* ----------------------------------------------------
+         BARRA DE BÚSQUEDA Y FILTROS (Compacta y no invasiva)
+         ---------------------------------------------------- */
+      .search-bar-wrap {
+        display: none;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 18px;
+      }
+
+      .search-bar-wrap.visible {
+        display: flex;
+      }
+
+      .search-bar-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .search-input-box {
+        position: relative;
+        flex: 1;
+        min-width: 210px;
+      }
+
+      .search-icon {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 0.88rem;
+        color: var(--text-muted);
+        pointer-events: none;
+        opacity: 0.85;
+      }
+
+      .search-input,
+      .filter-select {
+        height: 40px;
+        font-family: inherit;
+        font-size: 0.88rem;
+        color: var(--text-primary);
+        background-color: var(--bg-card);
+        border: 1px solid var(--border-card);
+        border-radius: 10px;
+        outline: none;
+        transition:
+          border-color 0.18s ease,
+          box-shadow 0.18s ease;
+      }
+
+      .search-input {
+        width: 100%;
+        padding: 0 34px 0 36px;
+      }
+
+      .search-input::placeholder {
+        color: var(--text-muted);
+      }
+
+      .filter-select {
+        padding: 0 12px;
+        cursor: pointer;
+        max-width: 185px;
+      }
+
+      .search-input:focus,
+      .filter-select:focus {
+        border-color: var(--brand-primary);
+        box-shadow: 0 0 0 3px var(--brand-focus-ring);
+      }
+
+      .search-clear-btn {
+        display: none;
+        position: absolute;
+        right: 8px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 24px;
+        height: 24px;
+        border: none;
+        border-radius: 50%;
+        background-color: var(--bg-gray-cloud);
+        color: var(--text-muted);
+        font-size: 0.78rem;
+        cursor: pointer;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+      }
+
+      .search-clear-btn.visible {
+        display: inline-flex;
+      }
+
+      .search-clear-btn:hover {
+        color: var(--text-primary);
+        background-color: var(--border-card);
+      }
+
+      .search-meta {
+        display: none;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        padding: 0 2px;
+      }
+
+      .search-meta.visible {
+        display: flex;
+      }
+
+      .reset-filters-link {
+        background: none;
+        border: none;
+        padding: 0;
+        font-family: inherit;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--brand-primary);
+        cursor: pointer;
+      }
+
+      .reset-filters-link:hover {
+        text-decoration: underline;
       }
 
       #jobs-container {
-        transition: opacity 0.5s ease-in-out;
+        transition: opacity 0.4s ease-in-out;
       }
 
       /* Tarjeta de oferta */
@@ -145,10 +275,8 @@
         border: 1px solid var(--border-card);
         border-radius: 14px;
         padding: 24px 28px;
-        margin-bottom: 22px;
-        box-shadow:
-          0 4px 12px rgba(46, 0, 79, 0.05),
-          0 1px 3px rgba(0, 0, 0, 0.03);
+        margin-bottom: 20px;
+        box-shadow: var(--shadow-card);
         transition:
           transform 0.2s ease-in-out,
           box-shadow 0.2s ease-in-out,
@@ -157,8 +285,8 @@
 
       .job-item:hover {
         transform: translateY(-3px);
-        box-shadow: 0 10px 24px rgba(46, 0, 79, 0.12);
-        border-color: #d4c5eb;
+        box-shadow: var(--shadow-card-hover);
+        border-color: var(--border-card-hover);
       }
 
       /* Cabecera de la tarjeta: Título + Logo opcional */
@@ -174,35 +302,33 @@
         flex: 1;
       }
 
-      /* Título de la oferta con el Púrpura Medianoche institucional */
       .job-title {
         font-size: 1.35rem;
         line-height: 1.35;
         font-weight: 700;
-        color: var(--jvn-purple-midnight);
+        color: var(--brand-title);
         margin: 0;
         word-break: break-word;
         transition: color 0.2s ease;
       }
 
       .job-item:hover .job-title {
-        color: var(--jvn-purple-main);
+        color: var(--brand-title-hover);
       }
 
-      /* Logo opcional de la empresa */
       .job-company-logo {
         width: 52px;
         height: 52px;
         object-fit: contain;
         border-radius: 10px;
-        border: 1px solid #e5def0;
+        border: 1px solid var(--border-card);
         background-color: #ffffff;
         padding: 4px;
         flex-shrink: 0;
-        box-shadow: 0 2px 6px rgba(46, 0, 79, 0.05);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
       }
 
-      /* Metadatos (Empresa, Ubicación) */
+      /* Metadatos */
       .job-meta-list {
         display: flex;
         flex-direction: column;
@@ -234,17 +360,17 @@
 
       .job-company-link {
         font-weight: 600;
-        color: var(--jvn-purple-midnight);
+        color: var(--brand-title);
         text-decoration: none;
         transition: color 0.2s ease;
       }
 
       .job-company-link:hover {
-        color: var(--jvn-violet-royal);
+        color: var(--brand-title-hover);
         text-decoration: underline;
       }
 
-      /* Badges de apoyo (Sueldo, Etiquetas, Modalidad, Portal) */
+      /* Badges */
       .job-badges {
         display: flex;
         flex-wrap: wrap;
@@ -269,24 +395,24 @@
       }
 
       .badge-tag {
-        background-color: #f6eefa;
-        color: var(--jvn-violet-royal);
-        border: 1px solid #dfc5f7;
+        background-color: var(--badge-tag-bg);
+        color: var(--badge-tag-text);
+        border: 1px solid var(--badge-tag-border);
       }
 
       .badge-modality {
-        background-color: #f3e8ff;
-        color: var(--jvn-purple-midnight);
-        border: 1px solid #e2cdfd;
+        background-color: var(--badge-mod-bg);
+        color: var(--badge-mod-text);
+        border: 1px solid var(--badge-mod-border);
       }
 
       .badge-portal {
         background-color: var(--bg-gray-cloud);
         color: var(--text-secondary);
-        border: 1px solid #e5def0;
+        border: 1px solid var(--border-card);
       }
 
-      /* Descripción breve (cuando viene disponible, ej. Bumeran) */
+      /* Descripción breve */
       .job-description {
         font-size: 0.94rem;
         line-height: 1.6;
@@ -294,7 +420,7 @@
         margin: 0 0 18px 0;
         word-break: break-word;
         display: -webkit-box;
-        -webkit-line-clamp: 3;
+        -webkit-line-clamp: 4;
         -webkit-box-orient: vertical;
         overflow: hidden;
       }
@@ -302,10 +428,11 @@
       .job-item hr {
         border: 0;
         height: 1px;
-        background-color: #e5def0;
+        background-color: var(--border-card);
         margin: 16px 0;
       }
 
+      /* Footer de tarjeta */
       .job-footer {
         display: flex;
         justify-content: space-between;
@@ -314,7 +441,6 @@
         flex-wrap: wrap;
       }
 
-      /* Badge de fecha con Gris Nube y acento Violeta Real */
       .job-date {
         font-size: 0.85rem;
         font-weight: 500;
@@ -322,7 +448,7 @@
         background-color: var(--bg-gray-cloud);
         padding: 6px 12px;
         border-radius: 6px;
-        border: 1px solid #e5def0;
+        border: 1px solid var(--border-card);
         display: inline-flex;
         align-items: center;
         gap: 8px;
@@ -334,15 +460,15 @@
         width: 8px;
         height: 8px;
         border-radius: 50%;
-        background-color: var(--jvn-violet-royal);
+        background-color: var(--brand-dot);
       }
 
-      /* Botón de acción con Morado JVN oficial (#4B0082) */
+      /* Botón de acción CTA */
       .job-link {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        background-color: var(--jvn-purple-main);
+        background-color: var(--brand-primary);
         color: #ffffff;
         padding: 11px 24px;
         border-radius: 8px;
@@ -357,17 +483,17 @@
         border: none;
         cursor: pointer;
         text-align: center;
-        box-shadow: 0 3px 8px rgba(75, 0, 130, 0.28);
+        box-shadow: var(--shadow-btn);
       }
 
       .job-link:hover {
-        background-color: var(--jvn-purple-midnight);
+        background-color: var(--brand-primary-hover);
         transform: translateY(-2px);
-        box-shadow: 0 6px 16px rgba(46, 0, 79, 0.38);
+        box-shadow: var(--shadow-btn-hover);
       }
 
       .job-link:focus-visible {
-        outline: 2px solid var(--jvn-lavender-deep);
+        outline: 2px solid var(--brand-focus);
         outline-offset: 2px;
       }
 
@@ -380,8 +506,8 @@
       .spinner {
         width: 38px;
         height: 38px;
-        border: 3.5px solid rgba(75, 0, 130, 0.15);
-        border-left-color: var(--jvn-purple-main);
+        border: 3.5px solid var(--spinner-track);
+        border-left-color: var(--brand-primary);
         border-radius: 50%;
         margin: 0 auto 16px auto;
         animation: spin 1s linear infinite;
@@ -405,11 +531,6 @@
 
       #load-more-btn {
         min-width: 170px;
-        background-color: var(--jvn-purple-main);
-      }
-
-      #load-more-btn:hover {
-        background-color: var(--jvn-purple-midnight);
       }
 
       /* ----------------------------------------------------
@@ -425,7 +546,7 @@
         }
 
         .container {
-          padding: 24px 18px;
+          padding: 22px 16px;
           border-radius: 14px;
         }
 
@@ -433,9 +554,9 @@
           padding: 16px 12px;
         }
 
-        h1 {
-          font-size: 1.75rem;
-          margin-bottom: 24px;
+        .filter-select {
+          flex: 1 1 130px;
+          max-width: none;
         }
 
         .job-item {
@@ -473,12 +594,8 @@
         }
 
         .container {
-          padding: 18px 12px;
+          padding: 16px 12px;
           border-radius: 12px;
-        }
-
-        h1 {
-          font-size: 1.5rem;
         }
 
         .job-header {
@@ -499,12 +616,63 @@
   </head>
   <body>
     <div class="container">
+      <!-- Barra de búsqueda y filtros compacta (visible tras cargar ofertas) -->
+      <div class="search-bar-wrap" id="search-bar-wrap">
+        <div class="search-bar-row">
+          <div class="search-input-box">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input
+              type="text"
+              id="search-input"
+              class="search-input"
+              placeholder="Buscar puesto, empresa o palabra clave..."
+              aria-label="Buscar ofertas de empleo"
+            />
+            <button
+              type="button"
+              id="search-clear-btn"
+              class="search-clear-btn"
+              aria-label="Limpiar búsqueda"
+            >
+              ✕
+            </button>
+          </div>
+          <select
+            id="filter-modality"
+            class="filter-select"
+            style="display: none"
+            aria-label="Filtrar por modalidad"
+          >
+            <option value="all">Modalidad: Todas</option>
+          </select>
+          <select
+            id="filter-location"
+            class="filter-select"
+            style="display: none"
+            aria-label="Filtrar por ubicación"
+          >
+            <option value="all">Ubicación: Todas</option>
+          </select>
+        </div>
+        <div class="search-meta" id="search-meta">
+          <span id="search-results-count"></span>
+          <button
+            type="button"
+            id="reset-filters-btn"
+            class="reset-filters-link"
+          >
+            Limpiar filtros
+          </button>
+        </div>
+      </div>
+
       <div id="jobs-container">
         <div class="status-message-container">
           <div class="spinner"></div>
           <p>Cargando ofertas...</p>
         </div>
       </div>
+
       <div id="pagination-container">
         <button id="load-more-btn" class="job-link" style="display: none">
           Ver más
@@ -513,26 +681,48 @@
     </div>
 
     <script>
-      // Detección automática si se está visualizando dentro de un <iframe>
+      // ======================================================================
+      // CONFIGURACIÓN DEL PORTAL (Única sección JS que varía entre hermanos)
+      // ======================================================================
+      const PORTAL_CONFIG = {
+        SISTEMA_NAME: 'Neumann',
+        API_URL:
+          'https://script.google.com/macros/s/AKfycbxqSQ8XKySuNh2s88D62j3ePJjtBTsQOIidaTiJxowgAZvWr7qJltfSnr4cR6K_1ADQsA/exec?hoja=Neumann',
+        CLICKS_WEBHOOK_URL:
+          'https://n8n.balticec.com/webhook/bolsa-trabajo-clicks',
+        INITIAL_LOAD_LIMIT: 50,
+        JOBS_PER_PAGE: 5,
+      }
+
+      // Detección automática si se visualiza dentro de un <iframe> (Moodle / LMS)
       if (window.self !== window.top) {
         document.body.classList.add('in-iframe')
       }
 
-      // ¡IMPORTANTE! URL de la API configurada para el sistema Neumann (JVN)
-      const API_URL =
-        'https://script.google.com/macros/s/AKfycbxqSQ8XKySuNh2s88D62j3ePJjtBTsQOIidaTiJxowgAZvWr7qJltfSnr4cR6K_1ADQsA/exec?hoja=Neumann'
-
       let allJobs = []
+      let filteredJobs = []
       let currentIndex = 0
-      const JOBS_PER_PAGE = 5
+      const filterState = {
+        query: '',
+        modality: 'all',
+        location: 'all',
+      }
 
+      const searchBarWrap = document.getElementById('search-bar-wrap')
+      const searchInput = document.getElementById('search-input')
+      const searchClearBtn = document.getElementById('search-clear-btn')
+      const filterModality = document.getElementById('filter-modality')
+      const filterLocation = document.getElementById('filter-location')
+      const searchMeta = document.getElementById('search-meta')
+      const searchResultsCount = document.getElementById('search-results-count')
+      const resetFiltersBtn = document.getElementById('reset-filters-btn')
       const jobsContainer = document.getElementById('jobs-container')
       const paginationContainer = document.getElementById(
         'pagination-container',
       )
       const loadMoreBtn = document.getElementById('load-more-btn')
 
-      // Función para notificar la altura exacta al documento padre (LMS / Moodle)
+      // Notificación de altura al iframe padre (compatible con ambos formatos de listener)
       function notifyParentHeight() {
         if (window.self !== window.top) {
           const height = Math.max(
@@ -543,13 +733,14 @@
             {
               type: 'bolsa-bgu-resize',
               height: height,
+              frameHeight: height,
             },
             '*',
           )
         }
       }
 
-      // Escuchar cambios de tamaño para mantener el iframe sincronizado
+      window.addEventListener('load', notifyParentHeight)
       window.addEventListener('resize', notifyParentHeight)
       if ('ResizeObserver' in window) {
         const resizeObserver = new ResizeObserver(() => notifyParentHeight())
@@ -571,93 +762,330 @@
           : `https://${trimmed}`
       }
 
-      function formatDate(dateStr) {
+      function buildApiUrl(offset, limit) {
+        const sep = PORTAL_CONFIG.API_URL.includes('?') ? '&' : '?'
+        let url = `${PORTAL_CONFIG.API_URL}${sep}offset=${offset}`
+        if (limit > 0) url += `&limit=${limit}`
+        return url
+      }
+
+      function trackJobClick(jobId, title, link) {
+        if (!PORTAL_CONFIG.CLICKS_WEBHOOK_URL) return
+        const payload = JSON.stringify({
+          sistema: PORTAL_CONFIG.SISTEMA_NAME,
+          jobId: jobId || link || '',
+          puesto: title || '',
+          link: link || '',
+        })
+        try {
+          if (navigator.sendBeacon) {
+            const blob = new Blob([payload], {
+              type: 'text/plain;charset=UTF-8',
+            })
+            navigator.sendBeacon(PORTAL_CONFIG.CLICKS_WEBHOOK_URL, blob)
+          } else {
+            fetch(PORTAL_CONFIG.CLICKS_WEBHOOK_URL, {
+              method: 'POST',
+              mode: 'no-cors',
+              keepalive: true,
+              headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+              body: payload,
+            }).catch(() => {})
+          }
+        } catch (err) {
+          // Fallo silencioso para no bloquear la navegación del usuario
+        }
+      }
+
+      function formatDate(dateStr, hasExactTime) {
         if (!dateStr) return 'Fecha no disponible'
+        const now = new Date()
+
+        if (hasExactTime === true) {
+          const d = new Date(dateStr)
+          if (!isNaN(d.getTime())) {
+            const diffMs = now.getTime() - d.getTime()
+            if (diffMs < 60000) return 'Hace un momento'
+            const diffMin = Math.floor(diffMs / 60000)
+            if (diffMin < 60) {
+              return diffMin === 1
+                ? 'Hace 1 minuto'
+                : `Hace ${diffMin} minutos`
+            }
+            const diffHours = Math.floor(diffMin / 60)
+            if (diffHours < 24) {
+              return diffHours === 1
+                ? 'Hace 1 hora'
+                : `Hace ${diffHours} horas`
+            }
+            const diffDays = Math.floor(diffHours / 24)
+            if (diffDays === 1) return 'Ayer'
+            if (diffDays < 7) return `Hace ${diffDays} días`
+            return d.toLocaleDateString('es-ES', { dateStyle: 'long' })
+          }
+        }
+
+        let localDate = null
         if (typeof dateStr === 'string' && /^\d{4}-\d{2}-\d{2}/.test(dateStr)) {
           const parts = dateStr.slice(0, 10).split('-')
-          const localDate = new Date(
+          localDate = new Date(
             parseInt(parts[0], 10),
             parseInt(parts[1], 10) - 1,
             parseInt(parts[2], 10),
           )
-          return localDate.toLocaleDateString('es-ES', { dateStyle: 'long' })
+        } else {
+          const d = new Date(dateStr)
+          if (!isNaN(d.getTime())) {
+            localDate = new Date(d.getFullYear(), d.getMonth(), d.getDate())
+          }
         }
-        const d = new Date(dateStr)
-        return isNaN(d.getTime())
-          ? String(dateStr)
-          : d.toLocaleDateString('es-ES', { dateStyle: 'long' })
+
+        if (!localDate || isNaN(localDate.getTime())) return String(dateStr)
+
+        const todayStart = new Date(
+          now.getFullYear(),
+          now.getMonth(),
+          now.getDate(),
+        )
+        const diffDays = Math.round(
+          (todayStart.getTime() - localDate.getTime()) / 86400000,
+        )
+        if (diffDays === 0) return 'Hoy'
+        if (diffDays === 1) return 'Ayer'
+        if (diffDays > 1 && diffDays < 7) return `Hace ${diffDays} días`
+        return localDate.toLocaleDateString('es-ES', { dateStyle: 'long' })
+      }
+
+      // Normaliza una oferta de cualquiera de los 3 backends a campos homogéneos
+      function readJobFields(job) {
+        const rawTitle = job.puesto || job.title || 'Título no disponible'
+        const rawCompany = (job.empresa || job.company || '').trim()
+        const company =
+          rawCompany &&
+          rawCompany.toLowerCase() !== 'confidencial' &&
+          rawCompany.toLowerCase() !== 'confidential / not specified'
+            ? rawCompany
+            : ''
+        const companyLink = normalizeUrl(job.linkEmpresa)
+        const location = (
+          job.ubicacion ||
+          job.location ||
+          job.departamento ||
+          ''
+        ).trim()
+        const departamento = (job.departamento || '').trim()
+        const modality = (job.modalidad || job.modality || '').trim()
+        const rawTags = (job.etiquetasSueldo || job.salary || '').trim()
+        const tags =
+          rawTags && rawTags !== 'Competitive / Not Disclosed' ? rawTags : ''
+        const portal = (job.portal || '').trim()
+
+        const rawLogo = (job.logoEmpresa || job.logo || '').trim()
+        const logo =
+          rawLogo &&
+          (rawLogo.startsWith('http://') || rawLogo.startsWith('https://')) &&
+          !/empresa-pro\..*\.svg/i.test(rawLogo)
+            ? rawLogo
+            : ''
+
+        let rawDesc = (job.descripcion || '').trim()
+        if (!rawDesc && job.description) {
+          const fallbackDesc = String(job.description).trim()
+          if (!/^(🏢|📍|💼|🏷️|🌐)/.test(fallbackDesc)) {
+            rawDesc = fallbackDesc
+          }
+        }
+
+        const link = normalizeUrl(job.linkOferta || job.link)
+        const jobId = (job.id || link || '').trim()
+
+        return {
+          rawTitle,
+          company,
+          companyLink,
+          location,
+          departamento,
+          modality,
+          tags,
+          portal,
+          logo,
+          rawDesc,
+          link,
+          jobId,
+          pubDate: job.pubDate || job.regDate || job.fecha,
+          hasExactTime: job.hasExactTime === true,
+        }
+      }
+
+      function populateFilterOptions() {
+        const modalities = new Set()
+        const locations = new Set()
+
+        for (const job of allJobs) {
+          const f = readJobFields(job)
+          if (f.modality) modalities.add(f.modality)
+          const locGroup = f.departamento || f.location
+          if (locGroup) locations.add(locGroup)
+        }
+
+        // Poblar select de Modalidad solo si hay 2 o más opciones
+        const modList = Array.from(modalities).sort()
+        if (modList.length >= 2) {
+          const prevMod = filterState.modality
+          filterModality.innerHTML =
+            '<option value="all">Modalidad: Todas</option>'
+          for (const m of modList) {
+            const opt = document.createElement('option')
+            opt.value = m
+            opt.textContent = m
+            filterModality.appendChild(opt)
+          }
+          filterModality.value = modList.includes(prevMod) ? prevMod : 'all'
+          filterState.modality = filterModality.value
+          filterModality.style.display = 'block'
+        } else {
+          filterModality.style.display = 'none'
+          filterState.modality = 'all'
+        }
+
+        // Poblar select de Ubicación/Departamento solo si hay 2 o más opciones
+        const locList = Array.from(locations).sort()
+        if (locList.length >= 2) {
+          const prevLoc = filterState.location
+          filterLocation.innerHTML =
+            '<option value="all">Ubicación: Todas</option>'
+          for (const l of locList) {
+            const opt = document.createElement('option')
+            opt.value = l
+            opt.textContent = l
+            filterLocation.appendChild(opt)
+          }
+          filterLocation.value = locList.includes(prevLoc) ? prevLoc : 'all'
+          filterState.location = filterLocation.value
+          filterLocation.style.display = 'block'
+        } else {
+          filterLocation.style.display = 'none'
+          filterState.location = 'all'
+        }
+      }
+
+      function isAnyFilterActive() {
+        return (
+          filterState.query.trim() !== '' ||
+          filterState.modality !== 'all' ||
+          filterState.location !== 'all'
+        )
+      }
+
+      function computeFilteredJobs() {
+        const q = filterState.query.trim().toLowerCase()
+        filteredJobs = allJobs.filter((job) => {
+          const f = readJobFields(job)
+          if (
+            filterState.modality !== 'all' &&
+            f.modality.toLowerCase() !== filterState.modality.toLowerCase()
+          ) {
+            return false
+          }
+          if (filterState.location !== 'all') {
+            const locGroup = (f.departamento || f.location).toLowerCase()
+            if (locGroup !== filterState.location.toLowerCase()) return false
+          }
+          if (q) {
+            const haystack = [
+              f.rawTitle,
+              f.company,
+              f.location,
+              f.departamento,
+              f.modality,
+              f.tags,
+              f.portal,
+              f.rawDesc,
+            ]
+              .join(' ')
+              .toLowerCase()
+            if (!haystack.includes(q)) return false
+          }
+          return true
+        })
+      }
+
+      function updateSearchMeta() {
+        searchClearBtn.classList.toggle(
+          'visible',
+          filterState.query.trim().length > 0,
+        )
+        if (isAnyFilterActive()) {
+          const total = filteredJobs.length
+          searchResultsCount.textContent =
+            total === 1
+              ? '1 oferta encontrada'
+              : `${total} ofertas encontradas`
+          searchMeta.classList.add('visible')
+        } else {
+          searchMeta.classList.remove('visible')
+        }
+      }
+
+      function updatePaginationButton() {
+        if (currentIndex < filteredJobs.length) {
+          loadMoreBtn.style.display = 'inline-block'
+        } else {
+          loadMoreBtn.style.display = 'none'
+        }
+      }
+
+      function applyFiltersAndRender() {
+        computeFilteredJobs()
+        updateSearchMeta()
+        currentIndex = 0
+        jobsContainer.innerHTML = ''
+        displayNextJobs()
       }
 
       function displayNextJobs() {
-        const jobsToDisplay = allJobs.slice(
+        const jobsToDisplay = filteredJobs.slice(
           currentIndex,
-          currentIndex + JOBS_PER_PAGE,
+          currentIndex + PORTAL_CONFIG.JOBS_PER_PAGE,
         )
 
         if (jobsToDisplay.length === 0 && currentIndex === 0) {
+          const emptyMsg = isAnyFilterActive()
+            ? 'No se encontraron ofertas que coincidan con tu búsqueda.'
+            : 'No se encontraron ofertas de empleo en este momento.'
           jobsContainer.innerHTML = `
             <div class="status-message-container">
-                <p>No se encontraron ofertas de empleo en este momento.</p>
+                <p>${emptyMsg}</p>
             </div>`
+          updatePaginationButton()
           notifyParentHeight()
           return
         }
 
         const jobsHtml = jobsToDisplay
           .map((job) => {
-            const title = escapeHtml(
-              job.puesto || job.title || 'Título no disponible',
-            )
-            const rawCompany = (job.empresa || job.company || '').trim()
-            const company =
-              rawCompany && rawCompany.toLowerCase() !== 'confidencial'
-                ? escapeHtml(rawCompany)
-                : ''
-            const companyLink = normalizeUrl(job.linkEmpresa)
-            const location = escapeHtml(
-              job.ubicacion || job.location || job.departamento || '',
-            )
-            const modality = escapeHtml(job.modalidad || job.modality || '')
-            const rawTags = (job.etiquetasSueldo || job.salary || '').trim()
-            const tags = escapeHtml(rawTags)
-            const portal = escapeHtml(job.portal || '')
+            const f = readJobFields(job)
+            const title = escapeHtml(f.rawTitle)
+            const company = escapeHtml(f.company)
+            const location = escapeHtml(f.location)
+            const modality = escapeHtml(f.modality)
+            const tags = escapeHtml(f.tags)
+            const portal = escapeHtml(f.portal)
+            const description = escapeHtml(f.rawDesc)
+            const date = formatDate(f.pubDate, f.hasExactTime)
 
-            // Logo opcional (filtrando SVGs genéricos de portales)
-            const rawLogo = (job.logoEmpresa || job.logo || '').trim()
-            const logo =
-              rawLogo &&
-              (rawLogo.startsWith('http://') ||
-                rawLogo.startsWith('https://')) &&
-              !/empresa-pro\..*\.svg/i.test(rawLogo)
-                ? rawLogo
-                : ''
-
-            // Descripción real (evita duplicar la descripción generada con emojis por versiones previas)
-            let rawDesc = (job.descripcion || '').trim()
-            if (!rawDesc && job.description) {
-              const fallbackDesc = String(job.description).trim()
-              if (!/^(🏢|📍|💼|🏷️|🌐)/.test(fallbackDesc)) {
-                rawDesc = fallbackDesc
-              }
-            }
-            const description = escapeHtml(rawDesc)
-
-            const link = normalizeUrl(job.linkOferta || job.link)
-            const date = formatDate(job.pubDate || job.regDate || job.fecha)
-            const buttonHtml = link
-              ? `<a href="${escapeHtml(link)}" class="job-link" target="_blank" rel="noopener noreferrer">Ver Oferta</a>`
+            const buttonHtml = f.link
+              ? `<a href="${escapeHtml(f.link)}" class="job-link" target="_blank" rel="noopener noreferrer" data-job-id="${escapeHtml(f.jobId)}" data-job-title="${escapeHtml(f.rawTitle)}" data-job-link="${escapeHtml(f.link)}">Ver Oferta</a>`
               : ''
 
-            // Logo HTML (si existe)
-            const logoHtml = logo
-              ? `<img src="${escapeHtml(logo)}" alt="${company || 'Logo'}" class="job-company-logo" onerror="this.style.display='none'">`
+            const logoHtml = f.logo
+              ? `<img src="${escapeHtml(f.logo)}" alt="${company || 'Logo'}" class="job-company-logo" onerror="this.style.display='none'">`
               : ''
 
-            // Metadatos (Empresa y Ubicación)
             let metaHtml = ''
             if (company) {
-              const companyNode = companyLink
-                ? `<a href="${escapeHtml(companyLink)}" class="job-company-link" target="_blank" rel="noopener noreferrer">${company}</a>`
+              const companyNode = f.companyLink
+                ? `<a href="${escapeHtml(f.companyLink)}" class="job-company-link" target="_blank" rel="noopener noreferrer">${company}</a>`
                 : `<span class="job-company-highlight">${company}</span>`
               metaHtml += `<div class="job-meta-item"><span class="job-meta-icon">🏢</span>${companyNode}</div>`
             }
@@ -665,15 +1093,12 @@
               metaHtml += `<div class="job-meta-item"><span class="job-meta-icon">📍</span><span>${location}</span></div>`
             }
 
-            // Badges (Sueldo / Etiquetas, Modalidad, Portal)
             let badgesHtml = ''
             if (tags) {
-              const isSalary = /(s\/|\$|usd|pen|\d{3,})/i.test(rawTags)
-              if (isSalary) {
-                badgesHtml += `<span class="badge badge-salary">💵 ${tags}</span>`
-              } else {
-                badgesHtml += `<span class="badge badge-tag">🏷️ ${tags}</span>`
-              }
+              const isSalary = /(s\/|\$|usd|pen|\d{3,})/i.test(f.tags)
+              badgesHtml += isSalary
+                ? `<span class="badge badge-salary">💵 ${tags}</span>`
+                : `<span class="badge badge-tag">🏷️ ${tags}</span>`
             }
             if (modality) {
               badgesHtml += `<span class="badge badge-modality">💼 ${modality}</span>`
@@ -682,7 +1107,6 @@
               badgesHtml += `<span class="badge badge-portal">🌐 Portal: ${portal}</span>`
             }
 
-            // Descripción breve (opcional si existe)
             const descHtml = description
               ? `<p class="job-description">${description}</p>`
               : ''
@@ -714,25 +1138,64 @@
         jobsContainer.insertAdjacentHTML('beforeend', jobsHtml)
 
         currentIndex += jobsToDisplay.length
-
-        if (currentIndex < allJobs.length) {
-          loadMoreBtn.style.display = 'inline-block'
-        } else {
-          loadMoreBtn.style.display = 'none'
-        }
-
+        updatePaginationButton()
         notifyParentHeight()
+      }
+
+      async function loadRemainingJobsInBackground(startOffset) {
+        try {
+          const response = await fetch(buildApiUrl(startOffset, 0))
+          if (!response.ok) return
+          const data = await response.json()
+          if (
+            !data.success ||
+            !Array.isArray(data.jobs) ||
+            data.jobs.length === 0
+          ) {
+            return
+          }
+
+          const existingKeys = new Set(
+            allJobs.map((j) =>
+              (j.id || `${j.linkOferta || j.link}|${j.pubDate}`).trim(),
+            ),
+          )
+          const extraJobs = data.jobs.filter((j) => {
+            const key = (
+              j.id || `${j.linkOferta || j.link}|${j.pubDate}`
+            ).trim()
+            if (existingKeys.has(key)) return false
+            existingKeys.add(key)
+            return true
+          })
+
+          if (extraJobs.length > 0) {
+            allJobs = allJobs.concat(extraJobs)
+            populateFilterOptions()
+            computeFilteredJobs()
+            updateSearchMeta()
+            updatePaginationButton()
+          }
+        } catch (err) {
+          console.warn(
+            'No se pudieron cargar registros adicionales en segundo plano:',
+            err,
+          )
+        }
       }
 
       async function fetchAndInitializeJobs() {
         try {
-          if (API_URL.startsWith('Pega aquí')) {
+          if (PORTAL_CONFIG.API_URL.startsWith('Pega aquí')) {
             throw new Error(
               'La URL de la API no ha sido configurada. Edita el archivo HTML.',
             )
           }
 
-          const response = await fetch(API_URL)
+          // Etapa 1: Carga inicial rápida (50 ofertas más recientes)
+          const response = await fetch(
+            buildApiUrl(0, PORTAL_CONFIG.INITIAL_LOAD_LIMIT),
+          )
           if (!response.ok)
             throw new Error(
               `Error de red: ${response.status} - ${response.statusText}`,
@@ -745,15 +1208,18 @@
             )
 
           allJobs = data.jobs || []
-
-          // Ordenar del más reciente al más antiguo
-          allJobs.sort((a, b) => {
-            const timeA = a.pubDate ? new Date(a.pubDate).getTime() : 0
-            const timeB = b.pubDate ? new Date(b.pubDate).getTime() : 0
-            return (isNaN(timeB) ? 0 : timeB) - (isNaN(timeA) ? 0 : timeA)
-          })
-
+          if (allJobs.length > 0) {
+            searchBarWrap.classList.add('visible')
+          }
+          populateFilterOptions()
+          computeFilteredJobs()
+          updateSearchMeta()
           displayNextJobs()
+
+          // Etapa 2: Carga silenciosa del resto de registros en segundo plano
+          if (data.hasMore === true) {
+            loadRemainingJobsInBackground(allJobs.length)
+          }
         } catch (error) {
           console.error('Error al obtener los empleos:', error)
           jobsContainer.innerHTML = `
@@ -764,6 +1230,52 @@
           notifyParentHeight()
         }
       }
+
+      // Eventos de búsqueda y filtros
+      let searchDebounce = null
+      searchInput.addEventListener('input', (e) => {
+        filterState.query = e.target.value
+        clearTimeout(searchDebounce)
+        searchDebounce = setTimeout(applyFiltersAndRender, 160)
+      })
+
+      searchClearBtn.addEventListener('click', () => {
+        searchInput.value = ''
+        filterState.query = ''
+        applyFiltersAndRender()
+        searchInput.focus()
+      })
+
+      filterModality.addEventListener('change', (e) => {
+        filterState.modality = e.target.value
+        applyFiltersAndRender()
+      })
+
+      filterLocation.addEventListener('change', (e) => {
+        filterState.location = e.target.value
+        applyFiltersAndRender()
+      })
+
+      resetFiltersBtn.addEventListener('click', () => {
+        searchInput.value = ''
+        filterModality.value = 'all'
+        filterLocation.value = 'all'
+        filterState.query = ''
+        filterState.modality = 'all'
+        filterState.location = 'all'
+        applyFiltersAndRender()
+      })
+
+      // Tracking no bloqueante al hacer clic en "Ver Oferta"
+      jobsContainer.addEventListener('click', (event) => {
+        const linkEl = event.target.closest('a.job-link')
+        if (!linkEl) return
+        trackJobClick(
+          linkEl.getAttribute('data-job-id') || '',
+          linkEl.getAttribute('data-job-title') || '',
+          linkEl.getAttribute('data-job-link') || linkEl.href || '',
+        )
+      })
 
       document.addEventListener('DOMContentLoaded', fetchAndInitializeJobs)
       loadMoreBtn.addEventListener('click', displayNextJobs)
